@@ -1,4 +1,25 @@
 
+/*
+Script Purpose: Bronze Layer – Data Loading
+
+	-- This script creates a reusable stored procedure, bronze.load_bronze, 
+	to automate the ingestion of raw Airbnb CSV datasets into the Bronze layer.
+	-- The procedure uses BULK INSERT to load the listings, calendar, and reviews datasets 
+	into their respective tables. Existing data is truncated before each load to ensure a fresh ingestion.
+	-- Execution time is tracked for individual tables and the overall loading process. Error handling 
+	is implemented using TRY...CATCH to capture and report failures.
+
+Execution:
+EXEC bronze.load_bronze;
+Outcome: All three raw datasets are loaded into the Bronze layer, ready for Silver layer transformation.
+*/
+
+
+
+
+
+
+
 USE AirBNB_Analytics;
 GO
 
@@ -50,7 +71,8 @@ BEGIN
 
         SET @end_time = GETDATE();
 
-        PRINT '>> Load Duration: ' + CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR) + ' seconds';
+        PRINT '>> Load Duration: ' +
+              CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR) + ' seconds';
 
 
         -- =============================================
@@ -70,7 +92,7 @@ BEGIN
         PRINT '>> Inserting data into: bronze.calendar';
 
         BULK INSERT bronze.calendar
-        FROM 'C:\Users\ABDULKHOFIZ\OneDrive - unime.it\Desktop\AirBNB\Datasets\calendar.csv'
+        FROM 'C:\Users\ABDULKHOFIZ\OneDrive - unime.it\Desktop\AirBNB\Datasets\calendar.csv\calendar.csv'
         WITH
         (
             FIRSTROW = 2,
@@ -83,7 +105,8 @@ BEGIN
 
         SET @end_time = GETDATE();
 
-        PRINT '>> Load Duration: ' + CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR) + ' seconds';
+        PRINT '>> Load Duration: ' +
+              CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR) + ' seconds';
 
 
         -- =============================================
@@ -103,7 +126,7 @@ BEGIN
         PRINT '>> Inserting data into: bronze.reviews';
 
         BULK INSERT bronze.reviews
-        FROM 'C:\Users\ABDULKHOFIZ\OneDrive - unime.it\Desktop\AirBNB\Datasets\reviews.csv'
+        FROM 'C:\Users\ABDULKHOFIZ\OneDrive - unime.it\Desktop\AirBNB\Datasets\reviews.csv\reviews.csv'
         WITH
         (
             FIRSTROW = 2,
@@ -116,7 +139,8 @@ BEGIN
 
         SET @end_time = GETDATE();
 
-        PRINT '>> Load Duration: ' + CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR) + ' seconds';
+        PRINT '>> Load Duration: ' +
+              CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR) + ' seconds';
 
 
         -- =============================================
@@ -147,3 +171,6 @@ BEGIN
     END CATCH
 END;
 GO
+
+
+\
