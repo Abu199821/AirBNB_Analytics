@@ -1,36 +1,15 @@
+/*Script Purpose: Bronze Layer – Table Creation
+This script creates a reusable Stored Procedure named bronze.create_bronze_tables to automatically create three Bronze tables:
+	1.bronze.listings
+	2.bronze.calendar
+	3.bronze.reviews
+The procedure checks whether tables already exist, drops them, and recreates them with the required column structures.
+All raw source columns are preserved in the Bronze layer without unnecessary transformations. Data cleaning, column selection, and data type conversions will be performed in the Silver layer.
+Execution:
+EXEC bronze.create_bronze_tables;
 
---Script Purpose: Bronze Layer – Table Creation
---Objective
---This script is responsible for creating the Bronze layer tables in the AirBNB_Analytics database.
---Scope
---The script creates three tables:
-
---bronze.listings
---bronze.calendar
---bronze.reviews
-
---Data Strategy
-
---The Bronze layer stores raw data extracted from the original Kaggle CSV files. All source columns are retained to preserve the original dataset without losing potentially useful information.
---Design Decisions
---Raw source data is stored with minimal transformation.
---NVARCHAR is used for most columns in the listings table to reduce data type conversion errors during ingestion.
---Nullable columns allow missing values from the source files.
---Existing tables are dropped and recreated when the script is executed.
-
---Next Steps
-
---During the Silver layer transformation:
-
---Unnecessary columns from the listings table will be excluded.
---Data types will be converted into appropriate SQL Server data types.
---Missing and invalid values will be handled.
---Data quality checks will be performed.
---Cleaned data will be stored in the Silver layer.
-
---Expected Outcome
---A structured Bronze layer containing all original Airbnb dataset records, ready for data cleaning and transformation.
-
+Note: Executing the procedure drops existing tables and deletes their data before recreating them.
+*/
 
 
 	IF OBJECT_ID('bronze.calendar','U') IS NOT NULL
