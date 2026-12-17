@@ -1,69 +1,82 @@
-# Airbnb Analytics | End-to-End Data Warehouse
+**👤 Author:** ABDULHAFIZ JURAEV  
+**📦 Project:** Airbnb Analytics – End-to-End Data Warehouse  
+**🛠️ Platform:** Microsoft SQL Server · T-SQL · Power BI
 
-An end-to-end Data Warehouse project built using **Microsoft SQL Server** and **Power BI**, designed to transform raw Airbnb data into clean, structured, and analytics-ready datasets.
+## 🚀 Project Overview
 
-The project follows the **Medallion Architecture (Bronze, Silver, and Gold layers)** and demonstrates a complete data pipeline, from raw data ingestion to business intelligence and reporting.
+This project focuses on building an end-to-end **Data Warehouse** using Microsoft SQL Server and the Medallion Architecture.
 
-## Project Architecture
+The goal is to transform raw Airbnb data into clean, structured, and analytics-ready datasets through multiple data processing layers, eventually delivering business insights through Power BI dashboards.
+
+## 🏗️ Data Warehouse Architecture
 
 ![Airbnb Data Warehouse Architecture](docs/data-warehouse-architecture.png)
 
-**Data Flow:**
+**🔄 Data Flow:**
 
-`Data Sources → Import → Bronze → Silver → Gold → Power BI`
+`📂 Data Sources → 📥 Import → 🥉 Bronze → 🥈 Silver → 🥇 Gold → 📊 Power BI`
 
-## Technologies Used
+---
 
-- **Microsoft SQL Server** – Database management and data warehouse development
-- **T-SQL** – Data extraction, transformation, and loading (ETL)
-- **SQL Server Management Studio (SSMS)** – SQL development and database management
-- **Power BI** – Data visualization and interactive dashboards
-- **CSV** – Source data format
+## 🛠️ Technologies Used
 
-## Data Sources
+| Technology | Purpose |
+|---|---|
+| 🗄️ Microsoft SQL Server | Data Warehouse development |
+| 💻 T-SQL | Data transformation and ETL processes |
+| 🔧 SQL Server Management Studio | SQL development and database management |
+| 📊 Power BI | Data visualization and reporting |
+| 📁 CSV | Source data format |
+
+---
+
+## 📂 Data Sources
 
 The project uses an Airbnb dataset containing three main CSV files:
 
-| File | Description |
+| Dataset | Description |
 |---|---|
-| `listings.csv` | Airbnb property and host information |
-| `calendar.csv` | Daily availability and pricing information |
-| `reviews.csv` | Customer reviews and reviewer information |
+| 🏠 `listings.csv` | Property details, host information, and listing attributes |
+| 📅 `calendar.csv` | Daily availability and pricing information |
+| ⭐ `reviews.csv` | Customer reviews and reviewer information |
 
-## Data Warehouse Architecture
+---
 
-### 1. Data Ingestion (Import)
+## 🏛️ Data Warehouse Layers
 
-The process begins by importing raw CSV files into SQL Server.
+### 1️⃣ 📥 Data Ingestion – Import
 
-- Load source data into the database.
+The process begins by importing raw CSV files into Microsoft SQL Server.
+
+**Key Activities:**
+- Import CSV datasets into SQL Server.
 - Preserve the original source structure.
-- Prepare datasets for the Bronze Layer.
+- Prepare raw datasets for further processing.
 
-### 2. Bronze Layer – Raw Data
+### 2️⃣ 🥉 Bronze Layer – Raw Data
 
-The Bronze Layer stores raw data as it is received from the source files.
+The Bronze Layer stores raw data as received from the source files.
 
-**Main tables:**
+**📋 Tables:**
 - `bronze.listings`
 - `bronze.calendar`
 - `bronze.reviews`
 
-**Key principles:**
+**⚙️ Key Principles:**
 - Preserve original source data.
 - Perform minimal transformations.
 - Maintain data traceability.
 
-### 3. Silver Layer – Cleansed Data
+### 3️⃣ 🥈 Silver Layer – Cleansed Data
 
-The Silver Layer is responsible for cleaning, standardizing, and validating the raw data.
+The Silver Layer is responsible for cleaning, standardizing, and validating raw data.
 
-**Main tables:**
+**📋 Tables:**
 - `silver.listings`
 - `silver.calendar`
 - `silver.reviews`
 
-**Key transformations:**
+**🧹 Key Transformations:**
 - Handle missing and NULL values.
 - Remove unwanted whitespace.
 - Standardize data formats and data types.
@@ -72,55 +85,61 @@ The Silver Layer is responsible for cleaning, standardizing, and validating the 
 - Perform data quality checks.
 - Validate data consistency.
 
-### 4. Gold Layer – Analytics-Ready Data
+### 4️⃣ 🥇 Gold Layer – Analytics-Ready Data
 
-The Gold Layer will contain business-ready datasets designed for analytical queries and reporting.
+The Gold Layer will transform cleansed data into business-ready datasets designed for analytical queries and reporting.
 
-**Planned data model:**
+**📋 Planned Data Model:**
 - `gold.dim_listing`
 - `gold.dim_date`
 - `gold.fact_calendar`
 - `gold.fact_reviews`
 
-**Main objectives:**
-- Build analytical data models.
+**🎯 Key Objectives:**
+- Design fact and dimension tables.
 - Apply business logic.
-- Create fact and dimension tables.
-- Prepare aggregated datasets for reporting.
-- Optimize data for analytical workloads.
+- Build analytical data models.
+- Prepare datasets for reporting.
+- Support efficient analytical queries.
 
-### 5. Power BI – Data Visualization
+### 5️⃣ 📊 Power BI – Data Visualization
 
-The final stage will connect Power BI to the Gold Layer to build interactive dashboards.
+Power BI will connect to the Gold Layer to create interactive dashboards and meaningful business insights.
 
-**Planned analytical areas:**
-- Listing distribution and property types.
-- Host performance analysis.
-- Pricing and availability trends.
-- Customer review analysis.
-- Geographic distribution of Airbnb listings.
+**📈 Planned Analytical Areas:**
+- 🏠 Listing distribution and property types.
+- 👤 Host performance analysis.
+- 💰 Pricing and availability trends.
+- ⭐ Customer review analysis.
+- 🌍 Geographic distribution of Airbnb listings.
 
-## Project Goals
+---
 
-- Build an end-to-end Data Warehouse using SQL Server.
-- Understand and implement Medallion Architecture.
-- Develop practical ETL processes using T-SQL.
-- Apply data cleaning and data quality techniques.
-- Design analytical fact and dimension tables.
-- Build interactive Power BI dashboards.
-- Develop real-world Data Analyst and Data Engineering skills.
+## 🎯 Project Objectives
 
-## Project Status
+- 🏗️ Build an end-to-end Data Warehouse using SQL Server.
+- 🥉 Implement Medallion Architecture.
+- ⚙️ Develop ETL processes using T-SQL.
+- 🧹 Apply data cleaning and data quality techniques.
+- 📐 Design analytical fact and dimension tables.
+- 📊 Develop interactive Power BI dashboards.
+- 🚀 Strengthen practical Data Analytics and Data Engineering skills.
+
+---
+
+## 📌 Project Status
 
 | Component | Status |
 |---|---|
-| Data Import | Completed |
-| Bronze Layer | Completed |
-| Silver Layer | Completed |
-| Gold Layer | Planned |
-| Power BI Dashboard | Planned |
+| 📥 Data Import | ✅ Completed |
+| 🥉 Bronze Layer | ✅ Completed |
+| 🥈 Silver Layer | ✅ Completed |
+| 🥇 Gold Layer | 🔜 Planned |
+| 📊 Power BI Dashboard | 🔜 Planned |
 
-## Repository Structure
+---
+
+## 📁 Repository Structure
 
 ```text
 Airbnb-Analytics/
@@ -143,8 +162,19 @@ Airbnb-Analytics/
 └── README.md
 ```
 
-## Author
+---
 
-**Junior Data Analyst | SQL | Python | Excel**
+## 📚 Key Learning Outcomes
 
-This project is part of my practical journey toward becoming a Data Analyst, focusing on SQL, data warehousing, ETL development, and business intelligence.
+Through this project, I aim to gain practical experience in:
+
+- Data Warehouse architecture.
+- ETL development with SQL Server.
+- Data cleaning and transformation.
+- Data quality validation.
+- Dimensional data modeling.
+- Business Intelligence and data visualization.
+
+---
+
+⭐ **Building data solutions, one layer at a time.**
