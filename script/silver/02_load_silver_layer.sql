@@ -264,4 +264,3 @@ BEGIN
 END;
 
 
-exec silver.silver_layer_load
