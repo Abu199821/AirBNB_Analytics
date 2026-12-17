@@ -45,8 +45,8 @@ BEGIN
 
     CREATE TABLE silver.reviews
     (
-        review_id INT,
         listing_id INT,
+        id INT,
         date DATE,
         reviewer_id INT,
         reviewer_name NVARCHAR(255),
