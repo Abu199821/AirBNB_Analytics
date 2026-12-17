@@ -131,34 +131,18 @@ BEGIN
             CAST(bathrooms AS DECIMAL(5,2)),
             CAST(bedrooms AS INT),
             CAST(beds AS INT),
-
             amenities,
-
-            CAST(
-                REPLACE(REPLACE(TRIM(price), '$', ''), ',', '')
-                AS DECIMAL(10,2)
-            ),
-
-            CAST(
-                REPLACE(REPLACE(TRIM(cleaning_fee), '$', ''), ',', '')
-                AS DECIMAL(10,2)
-            ),
-
-            CAST(
-                REPLACE(REPLACE(TRIM(extra_people), '$', ''), ',', '')
-                AS DECIMAL(10,2)
-            ),
-
+            CAST(REPLACE(REPLACE(TRIM(price), '$', ''), ',', '') AS DECIMAL(10,2)),
+            CAST(REPLACE(REPLACE(TRIM(cleaning_fee), '$', ''), ',', '') AS DECIMAL(10,2)),
+            CAST(REPLACE(REPLACE(TRIM(extra_people), '$', ''), ',', '')AS DECIMAL(10,2)),
             CAST(minimum_nights AS INT),
             CAST(maximum_nights AS INT),
             CAST(availability_365 AS INT),
-
             CASE
                 WHEN LOWER(TRIM(instant_bookable)) = 't' THEN 1
                 WHEN LOWER(TRIM(instant_bookable)) = 'f' THEN 0
                 ELSE NULL
             END,
-
             CAST(number_of_reviews AS INT),
             CAST(first_review AS DATE),
             CAST(last_review AS DATE),
@@ -181,9 +165,7 @@ BEGIN
         SET @start_time = GETDATE();
 
         PRINT 'Truncating table: silver.reviews';
-
         TRUNCATE TABLE silver.reviews;
-
         PRINT 'Inserting data into: silver.reviews';
 
         INSERT INTO silver.reviews
@@ -218,9 +200,7 @@ BEGIN
         SET @start_time = GETDATE();
 
         PRINT 'Truncating table: silver.calendar';
-
         TRUNCATE TABLE silver.calendar;
-
         PRINT 'Inserting data into: silver.calendar';
 
         INSERT INTO silver.calendar
@@ -231,17 +211,19 @@ BEGIN
             price
         )
         SELECT
-            TRIM(listing_id) as listing_id,
-            date,
-            available,
-            price
+            CAST(TRIM(listing_id) AS INT),
+			date,
+			CASE
+			WHEN LOWER(TRIM(available)) = 't' THEN 1
+			WHEN LOWER(TRIM(available)) = 'f' THEN 0
+			ELSE NULL
+			END,
+            CAST(REPLACE(REPLACE(TRIM(price), '$', ''), ',', '') AS DECIMAL(10,2))
         FROM bronze.calendar;
 
         SET @end_time = GETDATE();
 
-        PRINT 'Calendar loading duration: '
-            + CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR(20))
-            + ' seconds';
+        PRINT 'Calendar loading duration: ' + CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR(20)) + ' seconds';
 
 
         --===============================================
@@ -280,7 +262,6 @@ BEGIN
     END CATCH
 
 END;
-
 
 
 exec silver.silver_layer_load
