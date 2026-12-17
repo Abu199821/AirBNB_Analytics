@@ -1,111 +1,141 @@
 
 
+/*
+==============================================================
+SCRIPT PURPOSE:
+    Load and transform data from Bronze Layer into Silver Layer.
+
+    1. Load Reviews data with whitespace trimming.
+    2. Load Calendar data into the Silver Layer.
+    3. Track individual and total loading duration.
+    4. Handle errors using TRY...CATCH.
+    5. Use TRANSACTION to protect the loading process.
+
+NOTE:
+    Listings loading will be added later.
+==============================================================
+*/
+
 CREATE OR ALTER PROCEDURE silver.silver_layer_load
 AS
 BEGIN
-	BEGIN TRY
-		DECLARE @start_time DATETIME,
-				@end_time DATETIME,
-				@batch_start_time DATETIME,
-				@batch_end_time DATETIME;
-			
+    SET NOCOUNT ON;
+
+    BEGIN TRY
+
+        DECLARE
+            @start_time DATETIME,
+            @end_time DATETIME,
+            @batch_start_time DATETIME,
+            @batch_end_time DATETIME;
+
+        SET @batch_start_time = GETDATE();
+
+        BEGIN TRANSACTION;
+
+        PRINT '=============================================';
+        PRINT '          Loading Silver Layer';
+        PRINT '=============================================';
 
 
-		SET @batch_start_time=GETDATE();
+        --===============================================
+        -- LOADING REVIEWS TABLE
+        --===============================================
 
-		PRINT '=============================================';
-		PRINT 'Loading Silver Layer';
-		PRINT '=============================================';
+        SET @start_time = GETDATE();
 
-		--===============================================
-		-- LOADING LISTING TABLE
-		--===============================================
+        PRINT 'Truncating table: silver.reviews';
 
-		SET @start_time=GETDATE();
-		PRINT 'Truncate table silver.listings ';
-		TRUNCATE TABLE silver.listings;
-		PRINT 'Inserting data into : silver.listings';
-		INSERT INTO silver.listings(
-		)
-		SELECT * FROM silver.listings
+        TRUNCATE TABLE silver.reviews;
 
+        PRINT 'Inserting data into: silver.reviews';
 
-		SET @end_time=GETDATE();
-		PRINT 'Loading time: ' + CAST( DATEDIFF(second,@start_time,@end_time) AS NVARCHAR)+ ' seconds';
+        INSERT INTO silver.reviews
+        (
+            listing_id,
+            id,
+            date,
+            reviewer_id,
+            reviewer_name,
+            comments
+        )
+        SELECT
+            TRIM(listing_id),
+            TRIM(id),
+            date,
+            TRIM(reviewer_id),
+            TRIM(reviewer_name),
+            TRIM(comments)
+        FROM bronze.reviews;
 
+        SET @end_time = GETDATE();
 
-
-		--===============================================
-		-- LOADING REVIEWS TABLE
-		--===============================================
-
-		SET @start_time=GETDATE();
-		PRINT 'Truncate table silver.reviews ';
-		TRUNCATE TABLE silver.reviews;
-		PRINT 'Inserting data into : silver.reviews ';
-		INSERT INTO silver.reviews(
-			listing_id,
-			id,
-			date,
-			reviewer_id,
-			reviewer_name,
-			comments
-		)
-		SELECT
-			TRIM(listing_id) listing_id,
-			TRIM(id) id,
-			date,
-			TRIM(reviewer_id) reviewer_id,
-			TRIM(reviewer_name) reviewer_name,
-			TRIM(comments) comments
-		FROM bronze.reviews
-		
-
-		SET @end_time=GETDATE();
-		PRINT 'Loading time: ' + CAST( DATEDIFF(second,@start_time,@end_time) AS NVARCHAR)+ ' seconds';
+        PRINT 'Reviews loading duration: '
+            + CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR(20))
+            + ' seconds';
 
 
-		
-		--===============================================
-		-- LOADING CALENDAR TABLE
-		--===============================================
+        --===============================================
+        -- LOADING CALENDAR TABLE
+        --===============================================
 
-		SET @start_time=GETDATE();
-		PRINT 'Truncate table silver.calendar ';
-		TRUNCATE TABLE silver.calendar;
-		PRINT 'Inserting data into : silver.calendar';
-		INSERT INTO silver.calendar(
-			listing_id,
-			date,
-			available,
-			price
-		)
-		SELECT
-			trim(listing_id) as listing_id,
-			date,
-			CASE WHEN available='t' THEN 1 ELSE 0 END AS available,
-			CAST(REPLACE(REPLACE(price,'$',''),',','') as DECIMAL(10,2)) AS price
-		FROM bronze.calendar
+        SET @start_time = GETDATE();
 
-		SET @end_time=GETDATE();
-		PRINT 'Loading time: ' + CAST( DATEDIFF(second,@start_time,@end_time) AS NVARCHAR)+ ' seconds';
-		PRINT 'Silver layer loading Completed';
-		SET @batch_end_time=GETDATE();
-		PRINT 'Total loading duration : ' + CAST(DATEDIFF(SECOND,@batch_start_time,@batch_end_time) as NVARCHAR)+'seconds';
-	END TRY
-	BEGIN CATCH
-		PRINT '=============================================';
-		PRINT 'ERROR OCCURED DURING SILVER LOADING';
-		PRINT 'Error Message' + ERROR_MESSAGE();
-		PRINT 'Error Number'+ CAST(ERROR_NUMBER() AS NVARCHAR);
-		PRINT 'Error Line' + CAST(ERROR_LINE() AS NVARCHAR);
-		PRINT '=============================================';
-		THROW;
-	END CATCH
+        PRINT 'Truncating table: silver.calendar';
+
+        TRUNCATE TABLE silver.calendar;
+
+        PRINT 'Inserting data into: silver.calendar';
+
+        INSERT INTO silver.calendar
+        (
+            listing_id,
+            date,
+            available,
+            price
+        )
+        SELECT
+            TRIM(listing_id),
+            date,
+            available,
+            price
+        FROM bronze.calendar;
+
+        SET @end_time = GETDATE();
+
+        PRINT 'Calendar loading duration: '
+            + CAST(DATEDIFF(SECOND, @start_time, @end_time) AS NVARCHAR(20))
+            + ' seconds';
+
+
+        COMMIT TRANSACTION;
+
+        PRINT '=============================================';
+        PRINT 'Silver Layer Loading Completed';
+        PRINT '=============================================';
+
+        SET @batch_end_time = GETDATE();
+
+        PRINT 'Total loading duration: '
+            + CAST(DATEDIFF(SECOND, @batch_start_time, @batch_end_time) AS NVARCHAR(20))
+            + ' seconds';
+
+    END TRY
+
+    BEGIN CATCH
+
+        IF @@TRANCOUNT > 0
+            ROLLBACK TRANSACTION;
+
+        PRINT '=============================================';
+        PRINT 'ERROR OCCURRED DURING SILVER LOADING';
+        PRINT 'Error Message: ' + ERROR_MESSAGE();
+        PRINT 'Error Number: ' + CAST(ERROR_NUMBER() AS NVARCHAR(20));
+        PRINT 'Error Line: ' + CAST(ERROR_LINE() AS NVARCHAR(20));
+        PRINT '=============================================';
+
+        THROW;
+
+    END CATCH
+
 END;
-
-
-	
-
-
-
