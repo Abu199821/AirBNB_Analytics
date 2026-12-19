@@ -94,7 +94,8 @@ BEGIN
         first_review DATE,
         last_review DATE,
         review_scores_rating DECIMAL(5,2),
-        reviews_per_month DECIMAL(6,2)
+        reviews_per_month DECIMAL(6,2),
+        name NVARCHAR(225)
     );
 
 END;
