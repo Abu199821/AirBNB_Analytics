@@ -80,7 +80,8 @@ BEGIN
             first_review,
             last_review,
             review_scores_rating,
-            reviews_per_month
+            reviews_per_month,
+			name
         )
         SELECT
             CAST(id AS INT),
@@ -147,8 +148,8 @@ BEGIN
             CAST(first_review AS DATE),
             CAST(last_review AS DATE),
             CAST(review_scores_rating AS DECIMAL(5,2)),
-            CAST(reviews_per_month AS DECIMAL(6,2))
-
+            CAST(reviews_per_month AS DECIMAL(6,2)),
+			TRIM(name)
         FROM bronze.listings;
 
         SET @end_time = GETDATE();
