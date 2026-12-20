@@ -6,19 +6,15 @@
 
 ## 🚀 Project Overview
 
-This project demonstrates the development of an end-to-end **Data Warehouse** using Microsoft SQL Server and the **Medallion Architecture**.
+This project focuses on building an end-to-end Data Warehouse using Microsoft SQL Server and Medallion Architecture.
 
-The project transforms raw Airbnb datasets into structured, cleansed, and analytics-ready data through three processing layers: Bronze, Silver, and Gold.
-
-The main objective is to build a reliable Data Warehouse, implement ETL pipelines, ensure data quality, design a dimensional data model, and ultimately deliver business insights through Power BI dashboards.
+The goal is to transform raw Airbnb datasets into clean, structured, and analytics-ready data using ETL processes, Data Quality validation, and dimensional data modeling.
 
 ## 🏗️ Data Warehouse Architecture
 
 ![Airbnb Data Warehouse Architecture](docs/data-warehouse-architecture.png)
 
-**🔄 Data Flow:**
-
-`📂 CSV Files → 📥 Data Import → 🥉 Bronze → 🥈 Silver → 🥇 Gold → 📊 Power BI`
+`📂 CSV Files → 📥 Import → 🥉 Bronze → 🥈 Silver → 🥇 Gold → 📊 Power BI`
 
 ---
 
@@ -26,82 +22,61 @@ The main objective is to build a reliable Data Warehouse, implement ETL pipeline
 
 | Technology | Purpose |
 |---|---|
-| 🗄️ Microsoft SQL Server | Data Warehouse development |
-| 💻 T-SQL | Data transformation and ETL processes |
-| 🔧 SQL Server Management Studio | Database development and management |
-| 📊 Power BI | Data visualization and reporting |
-| 📁 CSV | Source data format |
-| 🏛️ Medallion Architecture | Data processing architecture |
-| ⭐ Star Schema | Dimensional data modeling |
+| Microsoft SQL Server | Data Warehouse development |
+| T-SQL | Data transformation and ETL |
+| SQL Server Management Studio | Database development |
+| Power BI | Data visualization |
+| CSV | Source datasets |
+| Medallion Architecture | Data processing architecture |
+| Star Schema | Dimensional data modeling |
 
 ---
 
 ## 📂 Data Sources
 
-The project uses an Airbnb dataset consisting of three CSV files:
+The project uses three Airbnb datasets:
 
 | Dataset | Description |
 |---|---|
-| 🏠 `listings.csv` | Property details, host information, and listing attributes |
-| 📅 `calendar.csv` | Daily availability and pricing information |
-| ⭐ `reviews.csv` | Customer reviews and reviewer information |
+| `listings.csv` | Property details and host information |
+| `calendar.csv` | Daily availability and pricing |
+| `reviews.csv` | Customer reviews and reviewer information |
 
 ---
 
-## 🏛️ Data Warehouse Architecture
+## 🏛️ Data Warehouse Layers
 
-### 1. 📥 Data Ingestion – Import
+### 1. 🥉 Bronze Layer – Raw Data
 
-The process starts by importing the original CSV datasets into Microsoft SQL Server.
+**Objective:** Store the original source data in SQL Server.
 
-**Key Activities:**
-- Import CSV files into SQL Server.
-- Prepare source data for the Bronze Layer.
-- Preserve the original source structure.
+**Activities:**
+- Imported three CSV datasets into SQL Server.
+- Created Bronze tables for listings, calendar, and reviews.
+- Preserved the original source data structure.
+- Implemented stored procedures for loading raw data.
 
-### 2. 🥉 Bronze Layer – Raw Data
+**Result:** Raw Airbnb datasets were successfully loaded into the Bronze Layer.
 
-The Bronze Layer stores raw data imported from the original CSV files.
+### 2. 🥈 Silver Layer – Data Cleaning & Transformation
 
-**Tables:**
-- `bronze.listings`
-- `bronze.calendar`
-- `bronze.reviews`
+**Objective:** Transform raw data into clean, consistent, and standardized datasets.
 
-**Key Activities:**
-- Load raw datasets into SQL Server.
-- Preserve source data.
-- Maintain data traceability.
-- Implement Bronze loading procedures.
+**Activities:**
+- Created structured Silver tables.
+- Handled missing and NULL values.
+- Removed unwanted whitespace.
+- Standardized data types and formats.
+- Converted date, numeric, and Boolean values.
+- Applied data cleaning and validation rules.
+- Implemented ETL stored procedures with error handling.
+- Performed Data Quality Checks to validate the transformed data.
 
-### 3. 🥈 Silver Layer – Cleansed and Standardized Data
+**Result:** Cleaned and standardized datasets were prepared for analytical modeling.
 
-The Silver Layer transforms raw data into clean, consistent, and structured datasets.
+### 3. 🥇 Gold Layer – Dimensional Data Modeling
 
-**Tables:**
-- `silver.listings`
-- `silver.calendar`
-- `silver.reviews`
-
-**Key Transformations:**
-- Handle missing and NULL values.
-- Remove unwanted whitespace.
-- Standardize data formats.
-- Convert data types.
-- Clean numeric and date values.
-- Standardize Boolean values.
-- Apply data validation rules.
-- Perform Silver Layer Data Quality Checks.
-
-**ETL Implementation:**
-- Develop stored procedures for data loading.
-- Implement error handling using `TRY...CATCH`.
-- Monitor ETL execution duration.
-- Validate transformed data before loading into Gold.
-
-### 4. 🥇 Gold Layer – Business-Ready Data
-
-The Gold Layer organizes cleansed Silver data into analytical tables using a dimensional data model based on the **Star Schema**.
+**Objective:** Transform Silver data into business-ready analytical tables using Star Schema.
 
 **Dimension Tables:**
 - `gold.dim_listing`
@@ -112,79 +87,44 @@ The Gold Layer organizes cleansed Silver data into analytical tables using a dim
 - `gold.fact_calendar`
 - `gold.fact_reviews`
 
-**Key Activities:**
-- Design fact and dimension tables.
-- Define primary keys and foreign key relationships.
-- Implement surrogate keys.
-- Transform Silver data into analytical structures.
-- Apply business logic.
-- Load data through the Gold ETL stored procedure.
-- Validate relationships and data consistency.
+**Activities:**
+- Designed Fact and Dimension tables.
+- Implemented surrogate keys.
+- Established primary and foreign key relationships.
+- Transformed Silver data into the Gold data model.
+- Developed the Gold ETL stored procedure.
+- Loaded data into analytical tables.
+- Validated row counts, NULL values, duplicates, key relationships, and Silver-to-Gold data mapping.
+- Performed cross-table referential integrity checks.
 
-**Gold Layer Data Quality:**
-
-Data Quality validation includes:
-
-- Row Count Reconciliation
-- NULL Value Validation
-- Duplicate Detection
-- Primary Key Validation
-- Foreign Key Validation
-- Business Rules Validation
-- Silver-to-Gold Mapping Validation
-- Cross-Table Referential Integrity
-
-### 5. 📊 Power BI – Business Intelligence
-
-The Gold Layer serves as the source for Power BI reporting and visualization.
-
-**Planned Analytical Areas:**
-- 🏠 Listing distribution and property types.
-- 👤 Host performance and listing distribution.
-- 💰 Pricing and revenue-related metrics.
-- 📅 Availability and seasonal trends.
-- ⭐ Customer reviews and ratings.
-- 🌍 Geographic distribution of Airbnb listings.
+**Result:** A structured Star Schema Data Warehouse was created, and Gold Layer Data Quality validation was completed.
 
 ---
 
-## ⚙️ ETL Process
+## ⚙️ ETL Workflow
 
-The project follows a structured ETL workflow:
+The project follows a structured ETL process:
 
-1. **Extract:** Import source CSV files into SQL Server.
-2. **Load:** Store original records in the Bronze Layer.
-3. **Transform:** Clean, standardize, and validate data in the Silver Layer.
-4. **Model:** Organize data into fact and dimension tables in the Gold Layer.
-5. **Validate:** Perform Data Quality Checks across the Data Warehouse.
-6. **Visualize:** Connect Power BI to the Gold Layer for analytical reporting.
-
----
-
-## 🎯 Project Objectives
-
-- 🏗️ Build an end-to-end Data Warehouse.
-- 🥉 Implement Medallion Architecture.
-- ⚙️ Develop ETL pipelines using T-SQL.
-- 🧹 Apply data cleaning and standardization techniques.
-- 🔍 Implement Data Quality validation.
-- 📐 Design a Star Schema dimensional model.
-- 🔗 Establish primary and foreign key relationships.
-- 📊 Develop interactive Power BI dashboards.
-- 🚀 Apply practical Data Engineering and Business Intelligence concepts.
+1. **Extract:** Import Airbnb CSV datasets into SQL Server.
+2. **Load:** Store raw data in the Bronze Layer.
+3. **Transform:** Clean and standardize data in the Silver Layer.
+4. **Model:** Build Fact and Dimension tables in the Gold Layer.
+5. **Validate:** Perform Data Quality Checks across the Gold Layer.
+6. **Visualize:** Prepare Gold data for Power BI reporting.
 
 ---
+
 ## 📌 Project Status
 
 | Component | Status |
 |---|---|
-| 📥 Data Import | ✅ Completed |
-| 🥉 Bronze Layer | ✅ Completed |
-| 🥈 Silver Layer | ✅ Completed |
-| 🥇 Gold Layer – Data Modeling | ✅ Completed |
-| ⚙️ Gold ETL Process | ✅ Completed |
-| 🔍 Gold Data Quality Checks | ✅ Completed |
-| 📊 Power BI Dashboard | 🔜 Upcoming |
+| Data Import | ✅ Completed |
+| Bronze Layer | ✅ Completed |
+| Silver Layer | ✅ Completed |
+| Gold Layer | ✅ Completed |
+| ETL Processes | ✅ Completed |
+| Data Quality Checks | ✅ Completed |
+| Power BI Dashboard | 🔜 Upcoming |
 
 ---
 
@@ -213,20 +153,15 @@ Airbnb-Analytics/
 
 ---
 
-## 📚 Key Learning Outcomes
+## 🎯 Project Objectives
 
-Through this project, I have gained practical experience in:
-
-- Data Warehouse architecture and Medallion Architecture.
-- SQL Server database development.
-- ETL pipeline development using T-SQL.
-- Data cleaning and transformation.
-- Stored procedures and error handling.
-- Data Quality validation techniques.
-- Dimensional data modeling and Star Schema.
-- Fact and Dimension table design.
-- Referential integrity and surrogate keys.
-- Preparing analytical datasets for Power BI.
+- Build an end-to-end Data Warehouse.
+- Implement Medallion Architecture.
+- Develop ETL pipelines using T-SQL.
+- Apply data cleaning and transformation techniques.
+- Implement Data Quality validation.
+- Design a Star Schema dimensional model.
+- Prepare analytical data for Power BI.
 
 ---
 
