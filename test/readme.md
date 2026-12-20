@@ -1,66 +1,49 @@
-# 🔍 Data Quality Checks
+# 🔍 Gold Layer Data Quality Checks
 
-**👤 Author:** ABDULHAFIZ JURAEV  
-**📦 Project:** Data Quality Checks  
-**🛠️ Platform:** PostgreSQL · SQL
+## 📌 Overview
 
-## 📌 Project Overview
+This script performs Data Quality validation on the Gold Layer of the Airbnb Analytics Data Warehouse.
 
-This repository contains SQL scripts designed to perform data quality checks on datasets.
+The objective is to ensure data accuracy, consistency, completeness, uniqueness, and referential integrity before integrating the data into Power BI.
 
-The main purpose is to identify data issues, validate data consistency, and ensure data reliability before using it for further analysis or reporting.
+## 🧪 Data Quality Checks
 
-## 🎯 Data Quality Checks
+The script covers five Gold Layer tables:
 
-The following checks are performed:
+- **dim_listing** – Listing and host attributes validation.
+- **dim_date** – Date keys and calendar attributes validation.
+- **fact_listing** – Listing metrics and business rules validation.
+- **fact_calendar** – Daily availability and pricing validation.
+- **fact_reviews** – Review records and reviewer information validation.
 
-- **NULL Values** – Identify missing values.
-- **Duplicate Records** – Detect duplicate rows.
-- **Empty Strings** – Identify empty string values.
-- **Unwanted Spaces** – Check leading and trailing spaces.
-- **Data Type Validation** – Verify correct data types.
-- **Invalid Values** – Identify incorrect or unexpected values.
-- **Range Validation** – Check values outside acceptable ranges.
-- **Data Consistency** – Validate consistency across columns.
+### Validation Categories
 
-## 🛠️ Technologies & Tools
+- Row Count Reconciliation
+- NULL Value Validation
+- Duplicate Detection
+- Primary and Foreign Key Validation
+- Business Rules Validation
+- Silver-to-Gold Mapping Validation
+- Cross-Table Referential Integrity
 
-- PostgreSQL
-- SQL
-- pgAdmin
+## 🛠️ Technologies
 
-## 📂 Repository Structure
+- Microsoft SQL Server
+- T-SQL
+- Data Warehouse
+- Medallion Architecture
 
-```text
-Data-Quality-Checks/
-│
-├── scripts/
-│   ├── null_checks.sql
-│   ├── duplicate_checks.sql
-│   ├── empty_string_checks.sql
-│   ├── whitespace_checks.sql
-│   ├── data_type_checks.sql
-│   └── invalid_values_checks.sql
-│
-└── README.md
-```
+## ▶️ Execution
 
-## 🚀 Project Objectives
+1. Open SQL Server Management Studio (SSMS).
+2. Connect to the SQL Server instance.
+3. Open `gold_quality_checks.sql`.
+4. Execute the script.
+5. Review the validation results.
 
-- Improve data quality and reliability.
-- Identify potential data issues.
-- Practice SQL validation techniques.
-- Build reusable data quality scripts.
-- Prepare clean datasets for analysis and reporting.
+## 🎯 Expected Outcome
 
-## 📈 Project Status
+Ensure that Gold Layer tables contain reliable, consistent, and analytics-ready data for Power BI reporting.
 
-**Status:** In Progress 🚧
-
-New checks and SQL scripts will be added as the project develops.
-
----
-
-⭐ *Clean Data. Reliable Analysis.*
-
-**© 2026 ABDULHAFIZ JURAEV**
+**Author:** ABDULHAFIZ JURAEV  
+**Project:** Airbnb Analytics Data Warehouse
